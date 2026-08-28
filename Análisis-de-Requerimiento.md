@@ -61,6 +61,9 @@
 |Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Activa" o con un préstamo "enEjecución" para el mismo equipo se rechazará ipso facto|
 |Pre-requisito de Entrega| El encargado está impedido de entregar un equipo físico sin solicitud previamente aprobada por sistema|
 |Estados Físicos del Equipo| Solo los equipos que se encuentren en un estado Operativo serán candidatos a reservas, los encargados pueden cambiar los estados a En Mantenimiento o Dado de Baja dependiendo de la situación|
+| Gestión de Accesos | Para crear, modificar y habilitar nuevas cuentas se hará a través del rol del Encargado, no se permite el autorregistro libre|
+| Trazabilidad de Rechazos | Todo rechazo de solicitud pasará a un estado final de "Rechazado" que liberará la fecha reservada sin necesidad de una justificación |
+| Consistencia Local | Para garantizar la confiabilidad, cada vez que se ejecute una operación de transición de estado, el script validará nuevamente la disponibilidad en los archivos JSON antes de aplicar el cambio, mitigando cruces de información |
 
 ### Alcance
 
