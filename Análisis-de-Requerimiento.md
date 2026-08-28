@@ -25,7 +25,25 @@
 
 ## Preguntas que realizaría al cliente
 
-- a
+- Cuál es la cantidad límite de equipos que una persona puede tener reservada o prestados al mismo tiempo?
+
+- Cuál es el límite de anticipación de las reservas?
+
+- Cuál es el límite de tiempo de una reserva?
+
+- En caso de que un préstamo se marque como atrasado habrá penalizaciones?
+
+- Sólo se puede cancelar la reserva si no está "enEjecución" (ese nombre le pusimos al estado en mi grupo)?
+
+- El inicio de sesión es obligatorio?
+
+- Habrá un estado de los equipos, por si alguno falla no sea reservado nuevamente?
+
+- ¿Cómo se realiza el registro inicial de una "persona autorizada"? ¿El Encargado debe crear cada cuenta manualmente o se asume una carga masiva inicial de usuarios?
+
+- Cuando el Encargado decide rechazar solicitudes, ¿es obligatorio registrar un motivo textual que justifique la decisión?
+
+- ¿Existen equipos que requieran permisos especiales (ej. solo profesores), o cualquier solicitante puede pedir cualquier ítem del catálogo?
 
 ## Requerimiento mejorado propuesto
 
