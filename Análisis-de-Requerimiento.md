@@ -35,12 +35,12 @@
 
 |Categoría|Regla de Negocio Propuesta (Supuesto)|
 |---|---|
-|Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 3 equipos al mismo tiempo|
+|Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 1 equipo al mismo tiempo|
 |Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 5 días hábiles|
-|Penalizaciones| Cualquier prestamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
-|Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "En Curso"|
+|Penalizaciones| Cualquier préstamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
+|Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "enEjecución"|
 |Autenticación| El inicio de sesión es obligatorio, no existirá una vista pública del sistema|
-|Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Aprobada" o con un préstamo "Vigente" para el mismo equipo se rechazará ipso facto|
+|Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Activa" o con un préstamo "enEjecución" para el mismo equipo se rechazará ipso facto|
 |Pre-requisito de Entrega| El encargado está impedido de entregar un equipo físico sin solicitud previamente aprobada por sistema|
 |Estados Físicos del Equipo| Solo los equipos que se encuentren en un estado Operativo serán candidatos a reservas, los encargados pueden cambiar los estados a En Mantenimiento o Dado de Baja dependiendo de la situación|
 
