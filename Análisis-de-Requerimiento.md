@@ -36,7 +36,7 @@
 |Categoría|Regla de Negocio Propuesta (Supuesto)|
 |---|---|
 |Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 1 equipo al mismo tiempo|
-|Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 5 días hábiles|
+|Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 1 día hábil|
 |Penalizaciones| Cualquier préstamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
 |Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "enEjecución"|
 |Autenticación| El inicio de sesión es obligatorio, no existirá una vista pública del sistema|
