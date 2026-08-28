@@ -31,18 +31,41 @@
 
 - a
 
-## Reglas de negocio
+## Reglas de negocio (Supuestos)
 
-- a
+|Categoría|Regla de Negocio Propuesta (Supuesto)|
+|---|---|
+|Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 3 equipos al mismo tiempo|
+|Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 5 días hábiles|
+|Penalizaciones| Cualquier prestamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
+|Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "En Curso"|
+|Autenticación| El inicio de sesión es obligatorio, no existirá una vista pública del sistema|
+|Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Aprobada" o con un préstamo "Vigente" para el mismo equipo se rechazará ipso facto|
+|Pre-requisito de Entrega| El encargado está impedido de entregar un equipo físico sin solicitud previamente aprobada por sistema|
+|Estados Físicos del Equipo| Solo los equipos que se encuentren en un estado Operativo serán candidatos a reservas, los encargados pueden cambiar los estados a En Mantenimiento o Dado de Baja dependiendo de la situación|
 
 ### Alcance
 
-- a
+- Desarrollar un sistema interactivo operado exclusivamente por línea de comandos
+- Persistencia de la información usando archivos locales (JSON) para gestionar usuarios, equipos y solicitudes sin necesidad de un motor de BD
+- Modulo de autenticación básica que proteja el acceso y diferencie roles entre Solicitante y Encargado
+- Flujo completo de control de equipos: visualizar el catálogo, ingresar la solicitud, aprobación o rechazo de esta, registro de entrega del equipo, devolución y cancelación
+- Generación de un archivo de logs que registre los eventos y los errores
+- Inclusión de un set de datos de demostraicón iniciales
 
 ### Exclusiones
 
-- a
+- Desarrollo de interfaces gráficas (GUI) o plataforma web
+- Integración de BD's SQL o Cloud
+- Automatización de notificaciones externas
+- Gestión de inventario de piezas consumibles
 
 ## Criterios de Aceptación
 
-- a
+|ID|Criterio de Aceptación | Regla / Restricción Asociada |
+|---|---|---|
+|CA-01| La app debe poder instalarse y ejecutarse correctamente siguiendo al pie de la letra las instrucciones del README | Entorno y Despliegue|
+|CA-02| El sistema debe bloquear cualquier intento de un usuario con Rol de "Solicitante" para aprobar solicitudes, registrar entregas o registrar devoluciones | Seguridad y Roles|
+|CA-03| El sistema debe impedir la creación de una solicitud que se solape con una previamente aprobada o en vigencia para el mismo equipo | Lógica de Negocio|
+|CA-04| El sistema debe ser capaz de manejar errores en el ingreso de datos, mostrando un mensaje de error acorde | Manejo de Errores|
+|CA-05| Toda operación crítica debe generar una línea de texto en el archivo de log con fecha, usuario y acción | Trazabilidad|
