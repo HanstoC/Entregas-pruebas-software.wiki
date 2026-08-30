@@ -3,16 +3,16 @@
 ### Verificación
 | Actividad | Objetivo | Responsable | Evidencia | Resultado | Conclusión |
 |-----------|----------|-------------|-----------|-----------|------------|
-| Prueba de Persistencia Local | obj | res | evi | resu | con |
-| Test de Aislamiento de Roles | obj | res | evi | resu | con |
-| Manejo de Entradas Inválidas | obj | res | evi | resu | con |
-| Validación de Fechas Sobrepuestas | obj | res | evi | resu | con |
-| Revisión de Generación de Logs | obj | res | evi | resu | con | 
+| Prueba de Persistencia Local | Verificar que los archivos JSON se actualizan inmediatamente al cambiar un estado | Hans Toledo | Archivo solicitudes.json antes y después de la operación | El JSON reflejó el estado "enEjecución" correctamente | El sistema persiste datos de forma integra sin base de datos |
+| Test de Aislamiento de Roles | Asegurar que un "Solicitante" no pueda acceder a funciones de "Encargado" | Nicolás Muñoz | Captura de terminal mostrando el error de acceso denegado | El sistema bloqueó la transición no autorizada | El control de sesión y privilegios cumple el CA-02 |
+| Manejo de Entradas Inválidas | Comprobar que el sistema no colapsa ante letras en campos de fechas o identificadores numéricos | Sergio Rojas | Log de Sentry o consola capturando la excepción manejada | Se mostró mensaje amigable en la terminal: la app no se cerró | El sistema es tolerante a fallos de digitación |
+| Validación de Fechas Sobrepuestas | Verificar que no se aprueben dos solicitudes para el mismo equipo en la misma fecha | Nicolás Muñoz | Issue en GitHub con los pasos reproducidos y el log de rechazo | El sistema emitió alerta de "Equipo no disponible" | La regla de concurrencia está correctamente codificada |
+| Revisión de Generación de Logs | Comprobar que toda operación crítica registre el usuario, acción y fecha en el archivo de log. | Hans Toledo | Archivo app.log con al menos 5 eventos distintos | Los eventos se registraron con el formato establecido | Existe trazabilidad técnica para auditar operaciones | 
 ### Validación
 | Actividad | Objetivo | Responsable | Evidencia | Resultado | Conclusión |
 |-----------|----------|-------------|-----------|-----------|------------|
-| Prueba de Despliegue | obj | res | evi | resu | con |
-| Simulación de Operación del encargado | obj | res | evi | resu | con |
-| Contraste de Supuestos de Negocio | obj | res | evi | resu | con |
-| Validación de Prevención de Conflictos | obj | res | evi | resu | con |
-| Revisión del Modelo de Estados | obj | res | evi | resu | con |
+| Prueba de Despliegue | Validar que cualquier persona pueda levantar el sistema usando solo el README | Nicolás Muñoz | Feedback escrito de un estudiante externo al ggrupo que intentó instalar y ejecutar la aplicación | El usuario logró iniciar la consola y ver el menú en menos de 5 minutos | El manual es suficiente y el sistema es autónomo |
+| Simulación de Operación del encargado | Validar que el flujo completo de control de equipos tenga un nivel de facilidad de uso alta para la administración del laboratorio | Sergio Rojas | Acta de prueba de usabilidad firmada por el responsable tras operar el sistema completo en la terminal | Se completó el registro, entrega y devolución sin consultar el código fuente | La interfaz por línea de comandos cumple con la premisa de simplicidad solicitada |
+| Contraste de Supuestos de Negocio | Validar si los límites arbitrarios realmente mitigan el riesgo de acaparamiento | Equipo Completo | Minuta de reunión del equipo donde se aprueban las reglas de negocio documentadas | Las regla impiden matemáticamente que un usuario agote el inventario | Los supuestos asumidos resuelven el vacío del requerimiento original |
+| Validación de Prevención de Conflictos | Validar que el sistema actúe como una fuente "confiable" frente a la antigua planilla desactualizada | Hans Toledo | Captura de terminal mostrando rechazo automático de un préstamo doble simulado | El sistema evitó la entrega simultánea del mismo equipo | El producto resuelve la ambigüedad sobre la "confiabilidad" del control |
+| Revisión del Modelo de Estados | Comprobar que los estados definidos cubren todo evento posible en la realidad | Sergio Rojas | Diagrama de estados cruzado con los escenarios de prueba E2E | No existen bloqueos lógicos en el ciclo de vida del equipo | El diseño del negocio es robusto y se ajusta al requerimiento mejorado |
