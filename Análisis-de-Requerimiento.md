@@ -51,19 +51,19 @@
 
 ## Reglas de negocio (Supuestos)
 
-|Categoría|Regla de Negocio Propuesta (Supuesto)|
-|---|---|
-|Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 1 equipo al mismo tiempo|
-|Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 1 día hábil|
-|Penalizaciones| Cualquier préstamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
-|Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "enEjecución"|
-|Autenticación| El inicio de sesión es obligatorio, no existirá una vista pública del sistema|
-|Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Activa" o con un préstamo "enEjecución" para el mismo equipo se rechazará ipso facto|
-|Pre-requisito de Entrega| El encargado está impedido de entregar un equipo físico sin solicitud previamente aprobada por sistema|
-|Estados Físicos del Equipo| Solo los equipos que se encuentren en un estado Operativo serán candidatos a reservas, los encargados pueden cambiar los estados a En Mantenimiento o Dado de Baja dependiendo de la situación|
-| Gestión de Accesos | Para crear, modificar y habilitar nuevas cuentas se hará a través del rol del Encargado, no se permite el autorregistro libre|
-| Trazabilidad de Rechazos | Todo rechazo de solicitud pasará a un estado final de "Rechazado" que liberará la fecha reservada sin necesidad de una justificación |
-| Consistencia Local | Para garantizar la confiabilidad, cada vez que se ejecute una operación de transición de estado, el script validará nuevamente la disponibilidad en los archivos JSON antes de aplicar el cambio, mitigando cruces de información |
+|ID|Categoría|Regla de Negocio Propuesta (Supuesto)|
+|---|---|---|
+|RN-01|Límites de Préstamo| Un solicitante puede reserva o tener prestados como máximo 1 equipo al mismo tiempo|
+|RN-02|Tiempos y Anticipación| Las solicitudes de reservas futuras tienen un límite de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 1 día hábil|
+|RN-03|Penalizaciones| Cualquier préstamo detectado como "Atrasado" provocará un veto de 7 días de la plataforma|
+|RN-04|Cancelaciones| Un solicitante solo puede cancelar si la solicitud está en un estado distinto a "enEjecución"|
+|RN-05|Autenticación| El inicio de sesión es obligatorio, no existirá una vista pública del sistema|
+|RN-06|Control de Concurrencia de Fechas| Si la solicitud se solapa con una reserva "Activa" o con un préstamo "enEjecución" para el mismo equipo se rechazará ipso facto|
+|RN-07|Pre-requisito de Entrega| El encargado está impedido de entregar un equipo físico sin solicitud previamente aprobada por sistema|
+|RN-08|Estados Físicos del Equipo| Solo los equipos que se encuentren en un estado Operativo serán candidatos a reservas, los encargados pueden cambiar los estados a En Mantenimiento o Dado de Baja dependiendo de la situación|
+|RN-09| Gestión de Accesos | Para crear, modificar y habilitar nuevas cuentas se hará a través del rol del Encargado, no se permite el autorregistro libre|
+|RN-10| Trazabilidad de Rechazos | Todo rechazo de solicitud pasará a un estado final de "Rechazado" que liberará la fecha reservada sin necesidad de una justificación |
+|RN-11| Consistencia Local | Para garantizar la confiabilidad, cada vez que se ejecute una operación de transición de estado, el script validará nuevamente la disponibilidad en los archivos JSON antes de aplicar el cambio, mitigando cruces de información |
 
 ### Alcance
 
