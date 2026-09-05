@@ -9,8 +9,9 @@ En este proyecto, la implementación inicial de la aplicación estuvo concentrad
 
 # Organización de las pruebas cruzadas
 
-La organización se registrará mediante la siguiente tabla:
+La siguiente tabla resume la distribución efectiva de las pruebas cruzadas realizadas:
 
+PLACEHOLDER
 | Caso de Prueba | Funcionalidad | Diseñado por | Implementado / corregido por | Ejecutado por | Resultado |
 |---|---|---|---|---|---|
 | TC-XX | [Funcionalidad] | Integrante A | Integrante B | Integrante A | PASS / FAIL |
@@ -28,6 +29,13 @@ La organización se registrará mediante la siguiente tabla:
 1. Solicitar al integrante que no realizó la corrección que reejecute el caso de prueba original.
 1. Registrar el resultado de la reejecución.
 1. Cerrar el Issue únicamente si la reejecución produce el resultado esperado.
+
+# Resumen de los defectos encontrados
+ PLACHEHOLDER
+ID Defecto | Caso de Prueba | Descripción | Severidad | Issue | Corregido por | Reejecutado por | Resultado final
+-- | -- | -- | -- | -- | -- | -- | --
+DEF-01 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante A | Integrante B | PASS / FAIL
+DEF-02 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante B | Integrante A | PASS / FAIL
 
 
 # Detalle de los defectos
