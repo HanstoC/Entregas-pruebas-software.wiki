@@ -66,8 +66,8 @@
 | --- | --- | --- |
 | RN-01 | Límites de Préstamo | Un solicitante puede reservar o tener prestado como máximo 1 equipo al mismo tiempo. |
 | RN-02 | Tiempos y Anticipación | Las solicitudes de reservas futuras tienen un límite de anticipación de 2 semanas desde la fecha actual y el préstamo tiene una duración máxima de 1 día hábil. |
-| RN-03 | Penalizaciones | Cualquier préstamo detectado como "Atrasado" provocará un veto automático de 7 días en la plataforma para el usuario infractor. |
-| RN-04 | Cancelaciones | Un solicitante solo puede cancelar su solicitud si esta se encuentra en un estado distinto a "enEjecución" (ej. Pendiente o Aprobada). |
+| RN-03 | Penalizaciones | Cualquier préstamo detectado como 'Atrasado' provocará un veto automático de 7 días calendario contados desde la fecha de devolución, que impide nuevas solicitudes en la plataforma para el usuario infractor. |
+| RN-04 | Cancelaciones | Una solicitud solo puede ser cancelada por el solicitante cuando se encuentra 'Pendiente' o 'Activa'. |
 | RN-05 | Autenticación | El inicio de sesión es obligatorio, no existirá una vista pública del catálogo en el sistema. |
 | RN-06 | Control de Concurrencia | Si una nueva solicitud se solapa con una reserva "Activa" o con un préstamo "enEjecución" para el mismo equipo, se rechazará ipso facto. |
 | RN-07 | Pre-requisito de Entrega | El encargado está impedido de entregar un equipo físico y pasarlo a "enEjecución" si no existe una solicitud previamente aprobada por el sistema. |
