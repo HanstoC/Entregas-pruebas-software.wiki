@@ -17,5 +17,18 @@ La organización se registrará mediante la siguiente tabla:
 | TC-XX | [Funcionalidad] | Integrante B | Integrante A | Integrante B | PASS / FAIL |
 | TC-XX - Reejecución | [Funcionalidad corregida] | Integrante B | Integrante B | Integrante A | PASS / FAIL |
 
+# Flujo gestión de los defectos
+
+1. Ejecutar el caso de prueba sobre la versión actual de la aplicación.
+1. Registrar el resultado obtenido y la evidencia correspondiente.
+1. Determinar si la diferencia corresponde a un defecto de implementación.
+1. Registrar el defecto mediante un Issue en GitHub.
+1. Asignar la corrección a uno de los integrantes.
+1. Implementar la corrección y asociarla al Issue correspondiente.
+1. Solicitar al integrante que no realizó la corrección que reejecute el caso de prueba original.
+1. Registrar el resultado de la reejecución.
+1. Cerrar el Issue únicamente si la reejecución produce el resultado esperado.
+
+
 # Detalle de los defectos
 
