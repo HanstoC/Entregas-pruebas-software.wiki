@@ -38,5 +38,5 @@ DEF-01 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante A | Int
 DEF-02 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante B | Integrante A | PASS / FAIL
 
 
-# Detalle de los defectos
+
 
