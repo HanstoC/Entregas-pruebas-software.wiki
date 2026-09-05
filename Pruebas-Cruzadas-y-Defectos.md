@@ -4,8 +4,8 @@ El objetivo de las pruebas cruzadas es reducir el sesgo asociado a que una misma
 
 En este proyecto, la implementación inicial de la aplicación estuvo concentrada principalmente en uno de los integrantes. Debido a esta distribución, la estrategia de pruebas cruzadas se organizó en dos etapas:
 
-Primera ejecución cruzada: el integrante que tuvo menor participación en el desarrollo inicial diseña, revisa y ejecuta casos de prueba sobre funcionalidades implementadas principalmente por su compañero.
-Reejecución cruzada posterior a correcciones: los defectos detectados se distribuyen entre ambos integrantes para su corrección. Una vez aplicada una corrección, el integrante que no realizó dicha modificación vuelve a ejecutar o revisar el caso de prueba relacionado.
+- **Primera ejecución cruzada:** el integrante que tuvo menor participación en el desarrollo inicial diseña, revisa y ejecuta casos de prueba sobre funcionalidades implementadas principalmente por su compañero.
+- **Reejecución cruzada posterior a correcciones:** los defectos detectados se distribuyen entre ambos integrantes para su corrección. Una vez aplicada una corrección, el integrante que no realizó dicha modificación vuelve a ejecutar o revisar el caso de prueba relacionado.
 
 # Organización de las pruebas cruzadas
 
