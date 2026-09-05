@@ -11,6 +11,11 @@ En este proyecto, la implementación inicial de la aplicación estuvo concentrad
 
 La organización se registrará mediante la siguiente tabla:
 
+| Caso de Prueba | Funcionalidad | Diseñado por | Implementado / corregido por | Ejecutado por | Resultado |
+|---|---|---|---|---|---|
+| TC-XX | [Funcionalidad] | Integrante A | Integrante B | Integrante A | PASS / FAIL |
+| TC-XX | [Funcionalidad] | Integrante B | Integrante A | Integrante B | PASS / FAIL |
+| TC-XX - Reejecución | [Funcionalidad corregida] | Integrante B | Integrante B | Integrante A | PASS / FAIL |
 
 # Detalle de los defectos
 
