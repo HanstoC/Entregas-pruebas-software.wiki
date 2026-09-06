@@ -60,5 +60,311 @@ Para cada caso de prueba se registra,
 
 ---
 
-
 # Casos de prueba
+
+## TC-01: Inicio de sesión exitososo
+Campo | Detalle
+-- | --
+Requerimiento | REQ-01
+Regla de negocio | RN-05
+Criterio de aceptación | -
+Tipo | Funcional
+Objetivo | Verificar que un usuario registrado pueda autenticarse correctamente.
+Precondiciones | Debe existir un usuario Solicitante registrado y habilitado.
+Datos de prueba | RUT válido y contraseña correcta del usuario de prueba.
+Pasos | 1. Ejecutar la aplicación. 2. Ingresar el RUT registrado. 3. Ingresar la contraseña correcta.
+Resultado esperado | El sistema autentica al usuario y muestra únicamente las opciones correspondientes al rol Solicitante.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura de consola y log de autenticación.
+Issue | -
+
+## TC-02: Inicio de sesión con credenciales incorrectas
+Campo | Detalle
+-- | --
+Requerimiento | REQ-01
+Regla de negocio | RN-05
+Criterio de aceptación | CA-01
+Tipo | Negativo
+Objetivo | Verificar que el sistema impida el acceso con credenciales incorrectas.
+Precondiciones | Debe existir un usuario registrado.
+Datos de prueba | RUT registrado y contraseña incorrecta.
+Pasos | 1. Ejecutar la aplicación. 2. Ingresar RUT válido. 3. Ingresar una contraseña incorrecta.
+Resultado esperado | El sistema rechaza el acceso, informa el error y no permite acceder a ningún menú protegido.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura de consola y registro del intento fallido en log.
+Issue | -
+
+## TC-03: Catálogo muestra solo equipos operativos
+Campo | Detalle
+-- | --
+Requerimiento | REQ-02
+Regla de negocio | RN-08
+Criterio de aceptación | CA-02
+Tipo | Funcional
+Objetivo | Comprobar que solamente equipos Operativos sean candidatos a préstamo.
+Precondiciones | Deben existir equipos en estados Operativo, En Mantenimiento y Dado de Baja.
+Datos de prueba | Equipo E01 Operativo, E02 En Mantenimiento, E03 Dado de Baja.
+Pasos | 1. Iniciar sesión. 2. Consultar catálogo o disponibilidad.
+Resultado esperado | E01 aparece disponible. E02 y E03 no aparecen como candidatos a reserva.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura de catálogo y, si corresponde, contenido de tools.json.
+Issue | -
+
+## TC-04: Creación de una solicitud válida
+Campo | Detalle
+-- | --
+Requerimiento | REQ-03
+Regla de negocio | RN-01, RN-02
+Criterio de aceptación | -
+Tipo | Funcional
+Objetivo | Verificar que un Solicitante pueda crear una solicitud cuando cumple todas las reglas.
+Precondiciones | Usuario sin préstamos/reservas activas. Equipo Operativo y disponible. Fecha dentro de los próximos 14 días.
+Datos de prueba | Usuario S01, equipo E01 y fecha válida.
+Pasos | 1. Login como Solicitante. 2. Seleccionar realizar reserva. 3. Indicar fecha válida. 4. Seleccionar E01.
+Resultado esperado | Se crea la solicitud asociada al usuario y equipo y queda inicialmente en estado Pendiente.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola, JSON de reservas y log.
+Issue | -
+
+## TC-05: Solicitud de un segundo equipo
+Campo | Detalle
+-- | --
+Requerimiento | REQ-03
+Regla de negocio | RN-01
+Criterio de aceptación | CA-03
+Tipo | Borde / Combinado
+Objetivo | Comprobar el límite máximo de un equipo simultáneo por Solicitante.
+Precondiciones | El usuario ya posee una solicitud Activa o préstamo enEjecución correspondiente a un equipo.
+Datos de prueba | Usuario S01 con E01; intenta solicitar E02.
+Pasos | 1. Login como S01. 2. Intentar generar una nueva solicitud para E02.
+Resultado esperado | El sistema rechaza la solicitud, informa que se alcanzó el máximo permitido y no agrega una nueva reserva al JSON.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y comparación de bookings.json antes/después.
+Issue | -
+
+TC-06: Reserva exactamente 14 días hacia el futuro
+Campo | Detalle
+-- | --
+ID | TC-06
+Requerimiento | REQ-03
+Regla de negocio | RN-02
+Criterio de aceptación | -
+Tipo | Borde
+Objetivo | Verificar el límite superior permitido para reservas futuras.
+Precondiciones | Usuario habilitado, sin préstamos activos y equipo disponible.
+Datos de prueba | Fecha actual + 14 días.
+Pasos | 1. Iniciar sesión. 2. Realizar solicitud. 3. Ingresar una fecha exactamente 14 días posterior a la actual.
+Resultado esperado | La fecha es aceptada y la solicitud puede continuar.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura y reserva creada.
+Issue | -
+
+## TC-07: Reserva a más de 14 días
+Campo | Detalle
+-- | --
+Requerimiento | REQ-03
+Regla de negocio | RN-02
+Criterio de aceptación | CA-12
+Tipo | Borde / Negativo
+Objetivo | Verificar que se rechacen reservas posteriores al límite permitido.
+Precondiciones | Usuario habilitado y equipo disponible.
+Datos de prueba | Fecha actual + 15 días.
+Pasos | 1. Iniciar sesión. 2. Intentar crear solicitud para una fecha 15 días posterior.
+Resultado esperado | El sistema rechaza la fecha, informa el motivo y no crea la solicitud.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y JSON sin modificaciones.
+Issue | -
+
+## TC-08: Dos usuarios solicitan el mismo equipo y fecha
+Campo | Detalle
+-- | --
+Requerimiento | REQ-04
+Regla de negocio | RN-06, RN-11
+Criterio de aceptación | CA-04
+Tipo | Combinado
+Objetivo | Verificar que un equipo no pueda quedar comprometido simultáneamente para dos usuarios.
+Precondiciones | Usuario S01 posee E01 reservado y Activo para una fecha determinada. Existe usuario S02.
+Datos de prueba | E01 y misma fecha para S01 y S02.
+Pasos | 1. Confirmar reserva Activa de S01. 2. Login como S02. 3. Consultar la misma fecha. 4. Intentar reservar E01.
+Resultado esperado | E01 no debe aparecer disponible y cualquier intento de reservarlo debe ser rechazado. No debe crearse una segunda reserva.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y contenido de bookings.json.
+Issue | -
+
+## TC-09: Solicitante intenta aprobar una solicitud
+Campo | Detalle
+-- | --
+Requerimiento | REQ-05
+Regla de negocio | RN-09
+Criterio de aceptación | CA-05
+Tipo | Negativo
+Objetivo | Verificar la separación de permisos entre roles.
+Precondiciones | Existe una solicitud Pendiente.
+Datos de prueba | Usuario con rol Solicitante y solicitud R01.
+Pasos | 1. Login como Solicitante. 2. Intentar acceder o ejecutar la operación de aprobación.
+Resultado esperado | La opción no está disponible o la operación es rechazada. La solicitud continúa Pendiente.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y estado de la reserva antes/después.
+Issue | -
+
+## TC-10: Rechazo de solicitud libera el equipo
+Campo | Detalle
+-- | --
+Requerimiento | REQ-06
+Regla de negocio | RN-10
+Criterio de aceptación | CA-06
+Tipo | Funcional
+Objetivo | Comprobar que una solicitud rechazada deje de bloquear la disponibilidad del equipo.
+Precondiciones | Solicitud Pendiente de S01 sobre E01 para una fecha determinada.
+Datos de prueba | Solicitud R01, equipo E01, usuario S02.
+Pasos | 1. Login como Encargado. 2. Rechazar R01. 3. Login como S02. 4. Consultar E01 para la misma fecha.
+Resultado esperado | R01 queda Rechazada y E01 vuelve a aparecer disponible para esa fecha.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola, JSON antes/después y log.
+Issue | -
+
+## TC-11: Entrega de una solicitud no aprobada
+Campo | Detalle
+-- | --
+Requerimiento | REQ-07
+Regla de negocio | RN-07
+Criterio de aceptación | CA-07
+Tipo | Negativo / Combinado
+Objetivo | Verificar que no pueda registrarse la entrega de una solicitud Pendiente.
+Precondiciones | Existe R01 en estado Pendiente.
+Datos de prueba | Solicitud R01.
+Pasos | 1. Login como Encargado. 2. Intentar registrar entrega de R01.
+Resultado esperado | Operación rechazada. R01 permanece Pendiente y no pasa a enEjecución.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y JSON antes/después.
+Issue | -
+
+## TC-12: Cancelación válida de solicitud
+Campo | Detalle
+-- | --
+Requerimiento | REQ-09
+Regla de negocio | RN-04
+Criterio de aceptación | -
+Tipo | Funcional
+Objetivo | Verificar que el Solicitante pueda cancelar una solicitud antes de la entrega.
+Precondiciones | Existe una solicitud Pendiente o Activa perteneciente al usuario.
+Datos de prueba | R01 en estado Pendiente o Activa.
+Pasos | 1. Login como propietario de R01. 2. Seleccionar cancelar. 3. Confirmar operación.
+Resultado esperado | R01 pasa a Cancelada y el equipo deja de estar bloqueado por dicha solicitud.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola, JSON y consulta posterior de disponibilidad.
+Issue | -
+
+## TC-13: Cancelación de préstamo en ejecución
+Campo | Detalle
+-- | --
+Requerimiento | REQ-09
+Regla de negocio | RN-04
+Criterio de aceptación | CA-09
+Tipo | Borde / Negativo
+Objetivo | Verificar que un préstamo ya entregado no pueda ser cancelado.
+Precondiciones | Existe un préstamo del usuario en estado enEjecución.
+Datos de prueba | R01 enEjecución.
+Pasos | 1. Login como propietario de R01. 2. Intentar cancelar R01.
+Resultado esperado | El sistema rechaza la operación. R01 continúa enEjecución.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consola y estado en JSON.
+Issue | -
+
+## TC-14: Préstamo atrasado y veto
+Campo | Detalle
+-- | --
+Requerimiento | REQ-10
+Regla de negocio | RN-03
+Criterio de aceptación | CA-10
+Tipo | Funcional / Combinado
+Objetivo | Verificar la identificación de mora y aplicación del veto.
+Precondiciones | Existe un préstamo enEjecución cuya fecha límite de devolución ya venció.
+Datos de prueba | Usuario S01 con préstamo atrasado.
+Pasos | 1. Login como Encargado. 2. Consultar préstamos atrasados. 3. Comprobar presencia de S01. 4. Login como S01. 5. Intentar generar una nueva solicitud.
+Resultado esperado | El préstamo aparece como atrasado y S01 no puede crear nuevas solicitudes durante el período de veto establecido.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Consulta de mora, mensaje de bloqueo y JSON.
+Issue | -
+
+## TC-15: Flujo completo: solicitud hasta devolución
+Campo | Detalle
+-- | --
+Requerimiento | REQ-03, REQ-05, REQ-07, REQ-08
+Regla de negocio | RN-07, RN-12
+Criterio de aceptación | CA-08
+Tipo | Escenario completo
+Objetivo | Validar el ciclo completo normal de un préstamo.
+Precondiciones | Usuario Solicitante y Encargado registrados. Equipo E01 Operativo y disponible.
+Datos de prueba | S01, encargado A01 y E01.
+Pasos | 1. S01 inicia sesión. 2. Consulta E01. 3. Crea solicitud. 4. Verificar Pendiente. 5. A01 inicia sesión. 6. Aprueba solicitud. 7. Verificar Activa. 8. Registrar entrega. 9. Verificar enEjecución. 10. Registrar devolución. 11. Verificar Devuelta. 12. Consultar nuevamente disponibilidad de E01.
+Resultado esperado | Todas las transiciones son válidas y, tras la devolución, la solicitud queda finalizada y E01 vuelve a estar disponible.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Capturas de cada transición, JSON y log.
+Issue | -
+
+## TC-16: Instalación y ejecución mediante README
+Campo | Detalle
+-- | --
+Requerimiento | -
+Regla de negocio | -
+Criterio de aceptación | CA-11
+Tipo | Funcional
+Objetivo | Verificar que una persona sin conocimiento previo del proyecto pueda instalar y ejecutar la aplicación utilizando únicamente el README.
+Precondiciones | Ambiente limpio con Python instalado según los requisitos declarados.
+Datos de prueba | Repositorio público del proyecto.
+Pasos | 1. Clonar repositorio. 2. No solicitar instrucciones adicionales al desarrollador. 3. Seguir exclusivamente el README. 4. Instalar dependencias. 5. Ejecutar aplicación.
+Resultado esperado | La aplicación inicia correctamente sin necesitar información no documentada.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura de comandos ejecutados y aplicación iniciada.
+Issue | -
+
+## TC-17: Manejo de entrada inválida
+Campo | Detalle
+-- | --
+Requerimiento | -
+Regla de negocio | -
+Criterio de aceptación | CA-12
+Tipo | Negativo
+Objetivo | Verificar que una entrada inválida no provoque el cierre inesperado de la aplicación ni corrupción de datos.
+Precondiciones | Aplicación iniciada correctamente.
+Datos de prueba | Opción de menú ABC o 99, ID de equipo ABC, fecha 35-20-2026.
+Pasos | 1. Acceder al flujo correspondiente. 2. Ingresar el dato inválido. 3. Observar respuesta. 4. Comprobar que la aplicación siga ejecutándose. 5. Revisar JSON.
+Resultado esperado | El sistema muestra un mensaje comprensible, rechaza la entrada, continúa funcionando y no modifica indebidamente los archivos JSON.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Captura de consola, JSON antes/después y log del error si corresponde.
+Issue | -
+
+## TC-18: Registro de operaciones críticas en log
+Campo | Detalle
+-- | --
+Requerimiento | -
+Regla de negocio | -
+Criterio de aceptación | CA-13
+Tipo | Funcional
+Objetivo | Verificar la trazabilidad de operaciones relevantes.
+Precondiciones | Archivo de log disponible y aplicación iniciada.
+Datos de prueba | Usuario S01 y una operación crítica, por ejemplo crear una solicitud.
+Pasos | 1. Registrar estado inicial del log. 2. Login como S01. 3. Ejecutar una operación crítica. 4. Abrir el archivo de log.
+Resultado esperado | Existe una nueva entrada que permita identificar fecha/hora, usuario y acción realizada.
+Resultado obtenido | Pendiente de ejecución.
+Estado | Pendiente
+Evidencia | Fragmento del archivo de log.
+Issue |  -
