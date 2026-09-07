@@ -394,5 +394,5 @@ Issue | #2
 | Campo | Detalle |
 |---|---|
 | Resultado obtenido | Se inicia sesión correctamente del usuario _Solicitante_, se consulta los prestamos y no se visualiza opción para eliminar el préstamo en estado "Solicitud Realizada". |
-| Estado | `PASS` |
+| Estado | `FAIL` |
 | Issue | #2 |
