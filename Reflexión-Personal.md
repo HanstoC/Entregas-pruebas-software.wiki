@@ -85,6 +85,10 @@ La **validación** busca comprobar si las reglas y comportamientos definidos rea
 La principal ambigüedad estuvo al momento de definir lo que no estaba explicito en el enunciado, ósea, todo lo que faltaba en el requerimiento original, la resolución a esta ambigüedad vino de parte de los supuestos para lograr establecer unos límites claros para el desarrollo de la tarea.
 
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+
+La prueba más útil, bajo mi visión fue la TC-07, que buscaba comprobar si los límites de tiempo en las reservas se respetaban, durante la prueba se encontró una vulnerabilidad, se permitía registrar una reserva después de los 15 días de anticipación máxima.
+
+El riesgo que se permitirá reducir es el acaparamiento a largo plazo, en caso de no detectar este fallo el sistema habría operado sin cumplir las reglas de negocio definidas anteriormente, detectar este fallo permite validar el sistema de manera profunda.
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
     
