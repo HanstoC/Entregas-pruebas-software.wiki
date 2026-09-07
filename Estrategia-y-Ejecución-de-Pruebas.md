@@ -53,7 +53,6 @@ Para cada caso de prueba se registra,
 | Datos de prueba | Usuarios, equipos, fechas u otras entradas utilizadas. |
 | Pasos | Secuencia ejecutada por el tester. |
 | Resultado esperado | Comportamiento establecido por la especificación. |
-| Resultado obtenido | Comportamiento observado durante la ejecución. |
 | Estado | `PASS`, `FAIL` o `BLOCKED`. |
 | Evidencia | Captura, log, archivo JSON u otra evidencia asociada. |
 | Issue | Issue de GitHub relacionado en caso de detectar un defecto. |
@@ -74,13 +73,13 @@ Precondiciones | Debe existir un usuario Solicitante registrado y habilitado.
 Datos de prueba | RUT válido y contraseña correcta del usuario de prueba.
 Pasos | 1. Ejecutar la aplicación. 2. Ingresar el RUT registrado. 3. Ingresar la contraseña correcta.
 Resultado esperado | El sistema autentica al usuario y muestra únicamente las opciones correspondientes al rol Solicitante.
-Resultado obtenido | Pendiente de ejecución.
 Estado | `PASS`
 Evidencia | Captura de consola y log de autenticación.
 Issue | -
 
 ### Resultado de ejecución
 <img width="951" height="413" alt="image" src="https://github.com/user-attachments/assets/743ab056-f25f-4a4a-ac39-f182fbd9554f" />
+
 ```log
 2026-09-06 22:43:08,827 - [INFO] - Inicio de sesión exitoso
 ```
@@ -103,7 +102,6 @@ Precondiciones | Debe existir un usuario registrado.
 Datos de prueba | RUT registrado y contraseña incorrecta.
 Pasos | 1. Ejecutar la aplicación. 2. Ingresar RUT válido. 3. Ingresar una contraseña incorrecta.
 Resultado esperado | El sistema rechaza el acceso, informa el error y no permite acceder a ningún menú protegido.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Captura de consola y registro del intento fallido en log.
 Issue | -
@@ -120,7 +118,6 @@ Precondiciones | Deben existir equipos en estados Operativo, En Mantenimiento y 
 Datos de prueba | Equipo E01 Operativo, E02 En Mantenimiento, E03 Dado de Baja.
 Pasos | 1. Iniciar sesión. 2. Consultar catálogo o disponibilidad.
 Resultado esperado | E01 aparece disponible. E02 y E03 no aparecen como candidatos a reserva.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Captura de catálogo y, si corresponde, contenido de tools.json.
 Issue | -
@@ -137,7 +134,6 @@ Precondiciones | Usuario sin préstamos/reservas activas. Equipo Operativo y dis
 Datos de prueba | Usuario S01, equipo E01 y fecha válida.
 Pasos | 1. Login como Solicitante. 2. Seleccionar realizar reserva. 3. Indicar fecha válida. 4. Seleccionar E01.
 Resultado esperado | Se crea la solicitud asociada al usuario y equipo y queda inicialmente en estado Pendiente.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola, JSON de reservas y log.
 Issue | -
@@ -154,7 +150,6 @@ Precondiciones | El usuario ya posee una solicitud Activa o préstamo enEjecuci�
 Datos de prueba | Usuario S01 con E01; intenta solicitar E02.
 Pasos | 1. Login como S01. 2. Intentar generar una nueva solicitud para E02.
 Resultado esperado | El sistema rechaza la solicitud, informa que se alcanzó el máximo permitido y no agrega una nueva reserva al JSON.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y comparación de bookings.json antes/después.
 Issue | -
@@ -172,7 +167,6 @@ Precondiciones | Usuario habilitado, sin préstamos activos y equipo disponible.
 Datos de prueba | Fecha actual + 14 días.
 Pasos | 1. Iniciar sesión. 2. Realizar solicitud. 3. Ingresar una fecha exactamente 14 días posterior a la actual.
 Resultado esperado | La fecha es aceptada y la solicitud puede continuar.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Captura y reserva creada.
 Issue | -
@@ -189,7 +183,6 @@ Precondiciones | Usuario habilitado y equipo disponible.
 Datos de prueba | Fecha actual + 15 días.
 Pasos | 1. Iniciar sesión. 2. Intentar crear solicitud para una fecha 15 días posterior.
 Resultado esperado | El sistema rechaza la fecha, informa el motivo y no crea la solicitud.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y JSON sin modificaciones.
 Issue | -
@@ -206,7 +199,6 @@ Precondiciones | Usuario S01 posee E01 reservado y Activo para una fecha determi
 Datos de prueba | E01 y misma fecha para S01 y S02.
 Pasos | 1. Confirmar reserva Activa de S01. 2. Login como S02. 3. Consultar la misma fecha. 4. Intentar reservar E01.
 Resultado esperado | E01 no debe aparecer disponible y cualquier intento de reservarlo debe ser rechazado. No debe crearse una segunda reserva.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y contenido de bookings.json.
 Issue | -
@@ -223,7 +215,6 @@ Precondiciones | Existe una solicitud Pendiente.
 Datos de prueba | Usuario con rol Solicitante y solicitud R01.
 Pasos | 1. Login como Solicitante. 2. Intentar acceder o ejecutar la operación de aprobación.
 Resultado esperado | La opción no está disponible o la operación es rechazada. La solicitud continúa Pendiente.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y estado de la reserva antes/después.
 Issue | -
@@ -240,7 +231,6 @@ Precondiciones | Solicitud Pendiente de S01 sobre E01 para una fecha determinada
 Datos de prueba | Solicitud R01, equipo E01, usuario S02.
 Pasos | 1. Login como Encargado. 2. Rechazar R01. 3. Login como S02. 4. Consultar E01 para la misma fecha.
 Resultado esperado | R01 queda Rechazada y E01 vuelve a aparecer disponible para esa fecha.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola, JSON antes/después y log.
 Issue | -
@@ -257,7 +247,6 @@ Precondiciones | Existe R01 en estado Pendiente.
 Datos de prueba | Solicitud R01.
 Pasos | 1. Login como Encargado. 2. Intentar registrar entrega de R01.
 Resultado esperado | Operación rechazada. R01 permanece Pendiente y no pasa a enEjecución.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y JSON antes/después.
 Issue | -
@@ -274,7 +263,6 @@ Precondiciones | Existe una solicitud Pendiente o Activa perteneciente al usuari
 Datos de prueba | R01 en estado Pendiente o Activa.
 Pasos | 1. Login como propietario de R01. 2. Seleccionar cancelar. 3. Confirmar operación.
 Resultado esperado | R01 pasa a Cancelada y el equipo deja de estar bloqueado por dicha solicitud.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola, JSON y consulta posterior de disponibilidad.
 Issue | -
@@ -291,7 +279,6 @@ Precondiciones | Existe un préstamo del usuario en estado enEjecución.
 Datos de prueba | R01 enEjecución.
 Pasos | 1. Login como propietario de R01. 2. Intentar cancelar R01.
 Resultado esperado | El sistema rechaza la operación. R01 continúa enEjecución.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consola y estado en JSON.
 Issue | -
@@ -308,7 +295,6 @@ Precondiciones | Existe un préstamo enEjecución cuya fecha límite de devoluci
 Datos de prueba | Usuario S01 con préstamo atrasado.
 Pasos | 1. Login como Encargado. 2. Consultar préstamos atrasados. 3. Comprobar presencia de S01. 4. Login como S01. 5. Intentar generar una nueva solicitud.
 Resultado esperado | El préstamo aparece como atrasado y S01 no puede crear nuevas solicitudes durante el período de veto establecido.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Consulta de mora, mensaje de bloqueo y JSON.
 Issue | -
@@ -325,7 +311,6 @@ Precondiciones | Usuario Solicitante y Encargado registrados. Equipo E01 Operati
 Datos de prueba | S01, encargado A01 y E01.
 Pasos | 1. S01 inicia sesión. 2. Consulta E01. 3. Crea solicitud. 4. Verificar Pendiente. 5. A01 inicia sesión. 6. Aprueba solicitud. 7. Verificar Activa. 8. Registrar entrega. 9. Verificar enEjecución. 10. Registrar devolución. 11. Verificar Devuelta. 12. Consultar nuevamente disponibilidad de E01.
 Resultado esperado | Todas las transiciones son válidas y, tras la devolución, la solicitud queda finalizada y E01 vuelve a estar disponible.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Capturas de cada transición, JSON y log.
 Issue | -
@@ -342,7 +327,6 @@ Precondiciones | Ambiente limpio con Python instalado según los requisitos decl
 Datos de prueba | Repositorio público del proyecto.
 Pasos | 1. Clonar repositorio. 2. No solicitar instrucciones adicionales al desarrollador. 3. Seguir exclusivamente el README. 4. Instalar dependencias. 5. Ejecutar aplicación.
 Resultado esperado | La aplicación inicia correctamente sin necesitar información no documentada.
-Resultado obtenido | Pendiente de ejecución.
 Estado | `FAIL`
 Evidencia | Captura de comandos ejecutados y aplicación iniciada.
 Issue | -
@@ -366,7 +350,6 @@ Precondiciones | Aplicación iniciada correctamente.
 Datos de prueba | Opción de menú ABC o 99, ID de equipo ABC, fecha 35-20-2026.
 Pasos | 1. Acceder al flujo correspondiente. 2. Ingresar el dato inválido. 3. Observar respuesta. 4. Comprobar que la aplicación siga ejecutándose. 5. Revisar JSON.
 Resultado esperado | El sistema muestra un mensaje comprensible, rechaza la entrada, continúa funcionando y no modifica indebidamente los archivos JSON.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Captura de consola, JSON antes/después y log del error si corresponde.
 Issue | -
@@ -383,25 +366,33 @@ Precondiciones | Archivo de log disponible y aplicación iniciada.
 Datos de prueba | Usuario S01 y una operación crítica, por ejemplo crear una solicitud.
 Pasos | 1. Registrar estado inicial del log. 2. Login como S01. 3. Ejecutar una operación crítica. 4. Abrir el archivo de log.
 Resultado esperado | Existe una nueva entrada que permita identificar fecha/hora, usuario y acción realizada.
-Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Fragmento del archivo de log.
 Issue |  -
 
-## TC-19: Eliminación de usuario
+## TC-19: Eliminación de préstamo propio en estado "Solicitud Realizada"
 Campo | Detalle
 -- | --
-ID | TC-19
-Requerimiento | -
-Regla de negocio | RN-09
+Requerimiento | REQ-09
+Regla de negocio | RN-04
 Criterio de aceptación | -
 Tipo | Funcional
-Objetivo | Verificar que un usuario con rol Encargado pueda eliminar correctamente a un usuario registrado en el sistema.
-Precondiciones | Debe existir un usuario con rol Encargado autenticado. Debe existir un usuario Solicitante registrado que no posea préstamos ni solicitudes activas.
-Datos de prueba | Usuario Encargado A01 y usuario Solicitante S01 a eliminar.
-Pasos | 1. Iniciar sesión como Encargado. 2. Acceder a la opción de gestión de usuarios. 3. Seleccionar la opción para eliminar un usuario. 4. Ingresar o seleccionar el identificador de S01. 5. Confirmar la eliminación. 6. Consultar nuevamente el listado de usuarios. 7. Intentar iniciar sesión utilizando las credenciales de S01.
-Resultado esperado | El sistema elimina a S01 del registro de usuarios, informa que la operación fue realizada correctamente y el usuario deja de aparecer en el listado. Posteriormente, las credenciales de S01 no permiten iniciar sesión en la aplicación.
-Resultado obtenido | Pendiente de ejecución.
-Estado | PENDIENTE
-Evidencia | Captura de la eliminación, archivo JSON de usuarios antes/después e intento de inicio de sesión posterior con S01.
+Objetivo | Verificar que un usuario con rol Solicitante pueda eliminar su propia solicitud de préstamo mientras esta se encuentre en estado Solicitud Realizada.
+Precondiciones | El usuario debe estar registrado y autenticado con rol Solicitante. Debe existir previamente un préstamo perteneciente al usuario en estado Solicitud Realizada. El préstamo no debe haber sido aprobado ni entregado.
+Datos de prueba | Usuario Solicitante S01 y préstamo R01 perteneciente a S01 en estado Solicitud Realizada.
+Pasos | 1. Iniciar sesión como S01. 2. Consultar los préstamos o solicitudes propias. 3. Verificar que R01 se encuentre en estado Solicitud Realizada. 4. Seleccionar R01. 5. Ejecutar la opción para eliminar el préstamo. 6. Confirmar la operación, si el sistema solicita confirmación. 7. Consultar nuevamente los préstamos del usuario. 8. Verificar la disponibilidad del equipo asociado a R01.
+Resultado esperado | El sistema permite eliminar R01 debido a que pertenece al usuario autenticado y se encuentra en estado Solicitud Realizada. R01 deja de aparecer entre los préstamos activos del usuario y el equipo asociado deja de estar bloqueado por dicha solicitud, quedando nuevamente disponible si no existe otra reserva que lo impida.
+Estado | `FAIL`
+Evidencia | Captura del préstamo en estado Solicitud Realizada, captura de la operación de eliminación, consulta posterior de los préstamos del usuario y revisión del archivo JSON correspondiente.
 Issue | -
+
+### Resultado de ejecución
+
+<img width="949" height="488" alt="image" src="https://github.com/user-attachments/assets/93c46fcb-750a-4049-8ab5-82be1371db6f" />
+
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se inicia sesión correctamente del usuario _Solicitante_, se consulta los prestamos y no se visualiza opción para eliminar el préstamo en estado "Solicitud Realizada". |
+| Estado | `PASS` |
+| Issue | - |
