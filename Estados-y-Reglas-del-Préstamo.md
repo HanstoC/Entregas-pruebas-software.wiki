@@ -7,7 +7,7 @@ stateDiagram-v2
     SolicitudRealizada --> Cancelado : Cancelar (Solicitante/Encargado)
     
     Aprobado --> Entregado : Entregar (Encargado)
-    Aprobado --> Cancelado : Cancelar (Solicitante/Sistema)
+    Aprobado --> Cancelado : Cancelar (Solicitante/Encargado)
     
     Entregado --> Devuelto : Devolver (Encargado)
     Entregado --> Atraso : Vencer Plazo (Sistema Automático)
