@@ -102,9 +102,23 @@ Precondiciones | Debe existir un usuario registrado.
 Datos de prueba | RUT registrado y contraseña incorrecta.
 Pasos | 1. Ejecutar la aplicación. 2. Ingresar RUT válido. 3. Ingresar una contraseña incorrecta.
 Resultado esperado | El sistema rechaza el acceso, informa el error y no permite acceder a ningún menú protegido.
-Estado | Pendiente
+Estado | `PASS`
 Evidencia | Captura de consola y registro del intento fallido en log.
 Issue | -
+
+### Resultado de ejecución
+<img width="950" height="202" alt="image" src="https://github.com/user-attachments/assets/6ceaba30-79f0-40b5-b309-6de395130207" />
+
+```log
+2026-09-06 22:56:50,929 - [WARNING] - Intento de inicio de sesión fallido para RUT: 678910
+2026-09-06 22:56:50,929 - [ERROR] - No se pudo iniciar sesión. Terminando el programa.
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se intenta iniciar sesión con el usuario _Solicitante_ con las credenciales incorrectas, el programa rechaza la solicitud y termina. |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-03: Catálogo muestra solo equipos operativos
 Campo | Detalle
