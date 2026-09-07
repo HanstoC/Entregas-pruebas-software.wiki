@@ -13,3 +13,7 @@ Para el segundo caso, que fue más particular se comparo además con las liberri
 La decicisión de diseño general y funcionamiento del código no se delego a la IA, en primera instancia se realizo la lógica y al momento de tener ya los dos perfiles realizados y funcionando se comenzo con los logs, lo que queda además expuesto en los commits del repositorio.
 
 Debido a que en este momento no se uso la IA de manera excesiva no hubieron recomendaciones dudosas, a lo más formas de simplificar algunos ciclos pero se descartaron ya que se siguio la implementación seleccionada por nosotros para que sea mas legible para cualquier persona.
+
+## WIKI
+
+El principal uso de la inteligencia artificial en la sección de wiki fue para mantener una redacción formal en todo momento además de delegar tareas laboriosas (como la creación de las tablas en md)
