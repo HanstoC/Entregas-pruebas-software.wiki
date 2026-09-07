@@ -66,6 +66,8 @@ La principal ambigüedad estuvo al momento de definir lo que no estaba explicito
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
     
+Un fallo que encontramos en el ocaso del proyecto fue que el sistema permitía registrar una solicitud de préstamo cuya fecha se encuentra fuera del límite máximo de anticipación permitido, lastimosamente este fallo no se pudo corregir debido a una falta de tiempo ante la carga académica
+
 4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
 
 El aporte que mencionaré fue de parte de mi compañero Hans, que apegándose a los requerimientos que definí, pudo escribir un código que llevara a la vida una propuesta que satisfaga al cliente y su necesidad.
