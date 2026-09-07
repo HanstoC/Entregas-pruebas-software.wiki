@@ -51,11 +51,14 @@
 1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
     
 La principal ambigüedad estuvo al momento de definir lo que no estaba explicito en el enunciado, ósea, todo lo que faltaba en el requerimiento original, la resolución a esta ambigüedad vino de parte de los supuestos para lograr establecer unos límites claros para el desarrollo de la tarea
+
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
     
 4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
+
+El aporte que mencionaré fue de parte de mi compañero Hans, que apegándose a los requerimientos que definí, pudo escribir un código que llevara a la vida una propuesta que satisfaga al cliente y su necesidad
     
 5. ¿Qué parte del sistema podría fallar todavía?
 
