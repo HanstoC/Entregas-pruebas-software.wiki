@@ -4,7 +4,7 @@ stateDiagram-v2
     [*] --> SolicitudRealizada : Crear (Solicitante)
     SolicitudRealizada --> Aprobado : Aprobar (Encargado)
     SolicitudRealizada --> Rechazado : Rechazar (Encargado)
-    SolicitudRealizada --> Cancelado : Cancelar (Solicitante/Sistema)
+    SolicitudRealizada --> Cancelado : Cancelar (Solicitante/Encargado)
     
     Aprobado --> Entregado : Entregar (Encargado)
     Aprobado --> Cancelado : Cancelar (Solicitante/Sistema)
