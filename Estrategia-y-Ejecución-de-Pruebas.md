@@ -147,7 +147,7 @@ Estado | Pendiente
 Evidencia | Consola y comparación de bookings.json antes/después.
 Issue | -
 
-TC-06: Reserva exactamente 14 días hacia el futuro
+## TC-06: Reserva exactamente 14 días hacia el futuro
 Campo | Detalle
 -- | --
 ID | TC-06
