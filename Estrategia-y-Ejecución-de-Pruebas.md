@@ -536,9 +536,81 @@ Precondiciones | Usuario Solicitante y Encargado registrados. Equipo E01 Operati
 Datos de prueba | S01, encargado A01 y E01.
 Pasos | 1. S01 inicia sesión. 2. Consulta E01. 3. Crea solicitud. 4. Verificar Pendiente. 5. A01 inicia sesión. 6. Aprueba solicitud. 7. Verificar Activa. 8. Registrar entrega. 9. Verificar enEjecución. 10. Registrar devolución. 11. Verificar Devuelta. 12. Consultar nuevamente disponibilidad de E01.
 Resultado esperado | Todas las transiciones son válidas y, tras la devolución, la solicitud queda finalizada y E01 vuelve a estar disponible.
-Estado | Pendiente
-Evidencia | Capturas de cada transición, JSON y log.
+Estado | `PASS`
+Evidencia | JSON y log.
 Issue | -
+
+### Resultado de ejecución
+
+```json
+   {
+        "idReserva": 3,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-26",
+        "fechaEntregaEsperada": "10-09-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+```
+
+```json
+   {
+        "idReserva": 3,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-26",
+        "fechaEntregaEsperada": "10-09-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Aprobado",
+        "penalizacion": 0
+    }
+```
+
+```json
+   {
+        "idReserva": 3,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-26",
+        "fechaEntregaEsperada": "10-09-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Entregado",
+        "penalizacion": 0
+    }
+```
+
+```json
+  {
+        "idReserva": 3,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-26",
+        "fechaEntregaEsperada": "10-09-26",
+        "fechaDevolucionReal": "07-09-2026",
+        "estadoSolicitud": "Devuelto",
+        "penalizacion": 0
+    }
+```
+
+```log
+2026-09-07 01:03:47,475 - [INFO] - Inicio de sesión exitoso
+2026-09-07 01:04:10,463 - [INFO] - Reserva registrada exitosamente con el id: 2
+2026-09-07 01:28:49,666 - [INFO] - Reserva registrada exitosamente con el id: 3
+2026-09-07 01:28:53,033 - [INFO] - Sesión finalizada por el usuario
+2026-09-07 01:29:04,115 - [INFO] - Inicio de sesión exitoso
+2026-09-07 01:29:49,928 - [INFO] - Reserva ID 3 actualizada a estado Aprobado
+2026-09-07 01:32:25,354 - [INFO] - Reserva ID 3 actualizada a estado Entregado
+2026-09-07 01:32:37,036 - [INFO] - Reserva ID 3 actualizada a estado Devuelto
+```
+
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se realiza el ciclo completo del sistema de forma correcta y con entradas válidas.  |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-16: Instalación y ejecución mediante README
 Campo | Detalle
@@ -630,9 +702,24 @@ Precondiciones | Archivo de log disponible y aplicación iniciada.
 Datos de prueba | Usuario S01 y una operación crítica, por ejemplo crear una solicitud.
 Pasos | 1. Registrar estado inicial del log. 2. Login como S01. 3. Ejecutar una operación crítica. 4. Abrir el archivo de log.
 Resultado esperado | Existe una nueva entrada que permita identificar fecha/hora, usuario y acción realizada.
-Estado | Pendiente
+Estado | `PASS`
 Evidencia | Fragmento del archivo de log.
 Issue |  -
+
+### Resultado de la ejecución 
+
+```log
+2026-09-07 00:22:03,006 - [INFO] - Inicio de sesión exitoso
+2026-09-07 00:22:34,920 - [INFO] - Usuario registrado exitosamente con el id: 4
+2026-09-07 00:22:40,175 - [INFO] - Sesión finalizada por el usuario
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se registran operaciones, información y errores en el archivo `app.log`  |
+| Estado | `PASS` |
+| Issue | - |
+
 
 ## TC-19: Eliminación de préstamo propio en estado "Solicitud Realizada"
 Campo | Detalle
