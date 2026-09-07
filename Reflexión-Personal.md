@@ -15,6 +15,8 @@
 4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
 
 <img width="259" height="151" alt="image" src="https://github.com/user-attachments/assets/d5e48fa4-11fe-4a02-ab15-83663f847849" />
+<img width="250" height="153" alt="image" src="https://github.com/user-attachments/assets/124c63b1-1297-4f2f-9f8f-188a27a7a5cd" />
+
 
     
 5. ¿Qué parte del sistema podría fallar todavía?
