@@ -225,9 +225,94 @@ Precondiciones | El usuario ya posee una solicitud Activa o préstamo enEjecuci�
 Datos de prueba | Usuario S01 con E01; intenta solicitar E02.
 Pasos | 1. Login como S01. 2. Intentar generar una nueva solicitud para E02.
 Resultado esperado | El sistema rechaza la solicitud, informa que se alcanzó el máximo permitido y no agrega una nueva reserva al JSON.
-Estado | Pendiente
+Estado | `FAIL`
 Evidencia | Consola y comparación de bookings.json antes/después.
-Issue | -
+Issue | #3
+
+### Resultado de ejecución
+
+<img width="947" height="270" alt="image" src="https://github.com/user-attachments/assets/25a6472b-048a-4744-8258-58ec8f1dfe57" />
+
+<img width="944" height="269" alt="image" src="https://github.com/user-attachments/assets/1af6a91b-0c54-439a-8f04-566f4031a0b3" />
+
+
+**Antes:**
+```json
+[
+    {
+        "idReserva": 0,
+        "idHerramienta": 0,
+        "rutSolicitante": "678910",
+        "fecha": "01-09-2026",
+        "fechaEntregaEsperada": "05-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 1,
+        "idHerramienta": 1,
+        "rutSolicitante": "678910",
+        "fecha": "30-08-2026",
+        "fechaEntregaEsperada": "04-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Aprobado",
+        "penalizacion": 0
+    }
+]
+```
+
+**Despues:**
+```json
+[
+    {
+        "idReserva": 0,
+        "idHerramienta": 0,
+        "rutSolicitante": "678910",
+        "fecha": "01-09-2026",
+        "fechaEntregaEsperada": "05-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 1,
+        "idHerramienta": 1,
+        "rutSolicitante": "678910",
+        "fecha": "30-08-2026",
+        "fechaEntregaEsperada": "04-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Aprobado",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 2,
+        "idHerramienta": "2",
+        "rutSolicitante": "678910",
+        "fecha": "12-09-2026",
+        "fechaEntregaEsperada": "21-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 3,
+        "idHerramienta": "0",
+        "rutSolicitante": "678910",
+        "fecha": "30-09-2026",
+        "fechaEntregaEsperada": "07-10-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+]
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido |Se reserva un equipo correctamente para el usuario _Solicitante_, luego se reserva otra herramienta y el sistema lo permite y registra en el `.json` |
+| Estado | `FAIL` |
+| Issue | #3 |
 
 ## TC-06: Reserva exactamente 14 días hacia el futuro
 Campo | Detalle
@@ -244,7 +329,30 @@ Pasos | 1. Iniciar sesión. 2. Realizar solicitud. 3. Ingresar una fecha exactam
 Resultado esperado | La fecha es aceptada y la solicitud puede continuar.
 Estado | Pendiente
 Evidencia | Captura y reserva creada.
-Issue | -
+Issue | `PASS`
+
+### Resultado de ejecución
+
+<img width="941" height="463" alt="image" src="https://github.com/user-attachments/assets/3916194e-19ed-4ec4-b59e-9b7afabc71a1" />
+
+```json
+ {
+        "idReserva": 2,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-26",
+        "fechaEntregaEsperada": "21-09-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido |Se reserva un equipo correctamente para el usuario _Solicitante_ con fecha de devolucion 14 días posterior a la fecha de solicitud |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-07: Reserva a más de 14 días
 Campo | Detalle
@@ -258,9 +366,32 @@ Precondiciones | Usuario habilitado y equipo disponible.
 Datos de prueba | Fecha actual + 15 días.
 Pasos | 1. Iniciar sesión. 2. Intentar crear solicitud para una fecha 15 días posterior.
 Resultado esperado | El sistema rechaza la fecha, informa el motivo y no crea la solicitud.
-Estado | Pendiente
+Estado | `FAIL`
 Evidencia | Consola y JSON sin modificaciones.
-Issue | -
+Issue | #4
+
+### Resultado de ejecución
+
+<img width="949" height="467" alt="image" src="https://github.com/user-attachments/assets/5fc43a9d-7ec0-4e2d-a6fe-6a759ba0a9a6" />
+
+```json
+    {
+        "idReserva": 2,
+        "idHerramienta": "0",
+        "rutSolicitante": "678910",
+        "fecha": "07-09-2026",
+        "fechaEntregaEsperada": "22-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se reserva un equipo correctamente para el usuario _Solicitante_ con fecha de devolucion 15 días posterior a la fecha de solicitud |
+| Estado | `FAIL` |
+| Issue | #4 |
 
 ## TC-08: Dos usuarios solicitan el mismo equipo y fecha
 Campo | Detalle
