@@ -61,7 +61,9 @@ La principal ambigüedad estuvo al momento de definir lo que no estaba explicito
     
 4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
 
-El aporte que mencionaré fue de parte de mi compañero Hans, que apegándose a los requerimientos que definí, pudo escribir un código que llevara a la vida una propuesta que satisfaga al cliente y su necesidad
+El aporte que mencionaré fue de parte de mi compañero Hans, que apegándose a los requerimientos que definí, pudo escribir un código que llevara a la vida una propuesta que satisfaga al cliente y su necesidad.
+<img width="546" height="307" alt="image" src="https://github.com/user-attachments/assets/dd2211fd-36a5-4b83-93b2-c83f4bb32f86" />
+
     
 5. ¿Qué parte del sistema podría fallar todavía?
 
