@@ -1,6 +1,50 @@
 ## Hans
 
+1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
+
+
+
+2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+
+
+    
+3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+
+
+    
+4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
+
+
+    
+5. ¿Qué parte del sistema podría fallar todavía?
+
+
+
+6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
+    
+
+
 ## Nicolas
+
+1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
+    
+
+
+2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+
+    
+3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+
+    
+4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
+
+    
+5. ¿Qué parte del sistema podría fallar todavía?
+
+
+6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
+    
+
 
 ## Sergio
 
