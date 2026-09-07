@@ -34,26 +34,42 @@ Las principales fallas del sistema yo creo que serian de escalabilidad ya que es
 Basicamente aprendimos que verificar comprueba si un programa cumple con sus especificaciones o reglas de diseño, mientras que validar confirma si realmente se satisfacen las necesidades reales del usuario. Además de darnos cuenta de la importancia de estos dos conceptos a la hora de diseñar y tomar decisiones para crear un programa funcional sea cual sea su escala y su fin.
 
 
-## Nicolas
+## Nicolás
 
 1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
-    
+Una de las ambigüedades que más influyó en el diseño fue la falta de definición de los límites asociados a los préstamos, especialmente respecto de cuántos equipos podía mantener simultáneamente un solicitante y con cuánta anticipación podía realizar una reserva.    
 
+Estas decisiones se formalizaron mediante las reglas `RN-01` y `RN-02`, y posteriormente se utilizaron para definir criterios de aceptación y casos de prueba, entre ellos `TC-05` y `TC-07`.
 
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+Una de las pruebas más útiles fue TC-17: Manejo de entrada inválida, porque permitió detectar que el sistema aceptaba y almacenaba información inconsistente directamente en los archivos JSON. 
 
+Esta prueba permitió reducir el riesgo de corrupción lógica de los datos, ya que información inválida podría afectar posteriormente la disponibilidad de equipos, detección de atrasos, búsquedas, devoluciones y otras funcionalidades que dependen de esos registros.
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+Durante las pruebas un comportamiento inesperado es que un solicitante podía generar múltiples solicitudes aun cuando ya poseía un préstamo o solicitud vigente. Según `RN-01`, el usuario debía mantener como máximo un equipo reservado o prestado simultáneamente. Sin embargo, durante la ejecución se observó que el sistema permitía crear nuevas reservas y las almacenaba en `bookings.json`.
 
+Por falta de tiempo no pudo resolverse, el defecto quedo resolverse en la issue #5. 
     
 4. ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
+Las reglas de negocio y requerimientos definidos por mi compañero Sergio, que se encuentran en la [wiki](https://github.com/HanstoC/Entregas-pruebas-software/wiki/An%C3%A1lisis-de-Requerimiento), para que los casos de prueba que definí se apeguen correctamente a los requerimientos y reglas de negocio, para que pueda validar y verificar el trabajo realizado en el sistema.
 
-    
+<img width="908" height="434" alt="image" src="https://github.com/user-attachments/assets/32a0190f-502d-438c-9bc4-e72bc9cc34de" />
+
 5. ¿Qué parte del sistema podría fallar todavía?
+Existe riesgo en:
 
+- manejo de fechas cercanas a los límites definidos
+- interacción entre penalizaciones y nuevas solicitudes
+- disponibilidad de equipos después de cancelaciones o devoluciones
+- persistencia de datos cuando existen registros previamente inconsistentes
+- validación de identificadores y tipos almacenados en JSON
+- recuperación ante archivos JSON vacíos, incompletos o modificados manualmente
 
 6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
-    
+La **verificación** busca comprobar si el sistema fue construido de acuerdo con las especificaciones definidas, es decir, si nuestros requisitos fueron correctamente implementadas y que satisfaciera los criterios de aceptación.
+
+La **validación** busca comprobar si las reglas y comportamientos definidos realmente representan una solución adecuada para el problema de los usuarios, es decir, si se apegan a las reglas de negocio definidos anteriormente.
 
 
 ## Sergio
