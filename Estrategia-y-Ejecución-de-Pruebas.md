@@ -384,7 +384,7 @@ Pasos | 1. Iniciar sesión como S01. 2. Consultar los préstamos o solicitudes p
 Resultado esperado | El sistema permite eliminar R01 debido a que pertenece al usuario autenticado y se encuentra en estado Solicitud Realizada. R01 deja de aparecer entre los préstamos activos del usuario y el equipo asociado deja de estar bloqueado por dicha solicitud, quedando nuevamente disponible si no existe otra reserva que lo impida.
 Estado | `FAIL`
 Evidencia | Captura del préstamo en estado Solicitud Realizada, captura de la operación de eliminación, consulta posterior de los préstamos del usuario y revisión del archivo JSON correspondiente.
-Issue | -
+Issue | #2
 
 ### Resultado de ejecución
 
@@ -395,4 +395,4 @@ Issue | -
 |---|---|
 | Resultado obtenido | Se inicia sesión correctamente del usuario _Solicitante_, se consulta los prestamos y no se visualiza opción para eliminar el préstamo en estado "Solicitud Realizada". |
 | Estado | `PASS` |
-| Issue | - |
+| Issue | #2 |
