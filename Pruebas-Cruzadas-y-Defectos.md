@@ -15,11 +15,14 @@ En este proyecto, la implementación inicial de la aplicación estuvo concentrad
 
 
 # Resumen de los defectos encontrados
- PLACHEHOLDER
-ID Defecto | Caso de Prueba | Descripción | Severidad | Issue | Corregido por | Reejecutado por | Resultado final
--- | -- | -- | -- | -- | -- | -- | --
-DEF-01 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante A | Integrante B | PASS / FAIL
-DEF-02 | TC-XX | [Descripción] | Alta / Media / Baja | #XX | Integrante B | Integrante A | PASS / FAIL
+| ID Defecto | Caso de Prueba | Descripción | Severidad | Issue |
+|---|---|---|---|---|
+| DEF-01 | TC-16 | El `README.md` no permite instalar y ejecutar correctamente la aplicación debido a que no especifica la dependencia `sentry-sdk`. | Media | #1 |
+| DEF-02 | TC-19 | El usuario Solicitante no dispone de una opción para eliminar o cancelar su propio préstamo cuando se encuentra en estado `Solicitud Realizada`. | Media | #2 |
+| DEF-03 | TC-05 | El sistema permite que un mismo Solicitante mantenga múltiples solicitudes o préstamos simultáneamente, incumpliendo el límite definido. | Alta | #3 |
+| DEF-04 | TC-07 | El sistema permite registrar reservas que superan el límite máximo de 14 días establecido por la regla de negocio. | Media | #4 |
+| DEF-05 | TC-17 | El sistema acepta y almacena entradas inválidas, incluyendo fechas imposibles e identificadores de herramientas inexistentes. | Alta | #5 |
+| DEF-06 | TC-14 | El sistema no aplica el veto de 7 días después de que un usuario realiza una devolución atrasada y permite generar nuevas solicitudes. | Alta | #6 |
 
 
 
