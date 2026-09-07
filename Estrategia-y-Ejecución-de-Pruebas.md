@@ -136,6 +136,16 @@ Estado | Pendiente
 Evidencia | Captura de catálogo y, si corresponde, contenido de tools.json.
 Issue | -
 
+### Resultado de ejecución
+
+
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | - |
+| Estado | - |
+| Issue | - |
+
 ## TC-04: Creación de una solicitud válida
 Campo | Detalle
 -- | --
@@ -145,12 +155,63 @@ Criterio de aceptación | -
 Tipo | Funcional
 Objetivo | Verificar que un Solicitante pueda crear una solicitud cuando cumple todas las reglas.
 Precondiciones | Usuario sin préstamos/reservas activas. Equipo Operativo y disponible. Fecha dentro de los próximos 14 días.
-Datos de prueba | Usuario S01, equipo E01 y fecha válida.
-Pasos | 1. Login como Solicitante. 2. Seleccionar realizar reserva. 3. Indicar fecha válida. 4. Seleccionar E01.
+Datos de prueba | Usuario `Solicitante`, equipo `Id herramienta = 1` y fecha válida.
+Pasos | 1. Login como Solicitante. 2. Seleccionar realizar reserva. 3. Indicar fecha válida. 4. Seleccionar `Id herramienta = 1`.
 Resultado esperado | Se crea la solicitud asociada al usuario y equipo y queda inicialmente en estado Pendiente.
-Estado | Pendiente
+Estado | `PASS`
 Evidencia | Consola, JSON de reservas y log.
 Issue | -
+
+### Resultado de ejecución
+
+<img width="950" height="465" alt="image" src="https://github.com/user-attachments/assets/02df6493-c9d6-46c9-8d25-38c04c8f112f" />
+
+
+```log
+2026-09-06 23:40:00,619 - [INFO] - Inicio de sesión exitoso
+2026-09-06 23:41:37,243 - [INFO] - Reserva registrada exitosamente con el id: 2
+```
+
+```json
+[
+    {
+        "idReserva": 0,
+        "idHerramienta": 0,
+        "rutSolicitante": "678910",
+        "fecha": "01-09-2026",
+        "fechaEntregaEsperada": "05-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 1,
+        "idHerramienta": 1,
+        "rutSolicitante": "678910",
+        "fecha": "30-08-2026",
+        "fechaEntregaEsperada": "04-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Aprobado",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 2,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "12-10-2026",
+        "fechaEntregaEsperada": "15-10-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+]
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se realiza con éxito la reserva de la herramienta con el ID requerido con el usuario _Solicitante_ |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-05: Solicitud de un segundo equipo
 Campo | Detalle
