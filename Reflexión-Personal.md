@@ -6,6 +6,7 @@ La principal ambiguedad fue decicidir lo que no estaba del todo en los requerimi
 
 
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+Encuentro que la prueba mas útil para el desarrollo de la tarea fue el de pedir alguna herramienta con una id inexistente ya que me permitio darme cuenta que faltaba verificación algo que lamentablemente por tiempo y por carga aademica no pude cumplir al 100%, esta prueba está relacionada con el [issue](https://github.com/HanstoC/Entregas-pruebas-software/issues/5) pero que alguien mas pruebe tu codigo te permite darte cuenta que aunque uno crea que se pone en todos los casos posibles no es asi y siempre pueden aparecer problemas a resolver. 
 
 
     
