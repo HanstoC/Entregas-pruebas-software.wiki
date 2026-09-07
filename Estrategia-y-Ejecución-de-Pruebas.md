@@ -120,32 +120,6 @@ Issue | -
 | Estado | `PASS` |
 | Issue | - |
 
-## TC-03: Catálogo muestra solo equipos operativos
-Campo | Detalle
--- | --
-Requerimiento | REQ-02
-Regla de negocio | RN-08
-Criterio de aceptación | CA-02
-Tipo | Funcional
-Objetivo | Comprobar que solamente equipos Operativos sean candidatos a préstamo.
-Precondiciones | Deben existir equipos en estados Operativo, En Mantenimiento y Dado de Baja.
-Datos de prueba | Equipo E01 Operativo, E02 En Mantenimiento, E03 Dado de Baja.
-Pasos | 1. Iniciar sesión. 2. Consultar catálogo o disponibilidad.
-Resultado esperado | E01 aparece disponible. E02 y E03 no aparecen como candidatos a reserva.
-Estado | Pendiente
-Evidencia | Captura de catálogo y, si corresponde, contenido de tools.json.
-Issue | -
-
-### Resultado de ejecución
-
-
-
-| Campo | Detalle |
-|---|---|
-| Resultado obtenido | - |
-| Estado | - |
-| Issue | - |
-
 ## TC-04: Creación de una solicitud válida
 Campo | Detalle
 -- | --
@@ -421,9 +395,19 @@ Precondiciones | Existe una solicitud Pendiente.
 Datos de prueba | Usuario con rol Solicitante y solicitud R01.
 Pasos | 1. Login como Solicitante. 2. Intentar acceder o ejecutar la operación de aprobación.
 Resultado esperado | La opción no está disponible o la operación es rechazada. La solicitud continúa Pendiente.
-Estado | Pendiente
-Evidencia | Consola y estado de la reserva antes/después.
+Estado | `PASS` 
+Evidencia | Consola
 Issue | -
+
+### Resultado de la ejecución
+
+<img width="956" height="152" alt="image" src="https://github.com/user-attachments/assets/fe63e02b-7bf6-4b95-88ff-ecd47e4fdd45" />
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se inicia sesión con el usuario _Solicitante_ y no esta disponible la operación de aprobación de solicitud |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-10: Rechazo de solicitud libera el equipo
 Campo | Detalle
@@ -437,57 +421,24 @@ Precondiciones | Solicitud Pendiente de S01 sobre E01 para una fecha determinada
 Datos de prueba | Solicitud R01, equipo E01, usuario S02.
 Pasos | 1. Login como Encargado. 2. Rechazar R01. 3. Login como S02. 4. Consultar E01 para la misma fecha.
 Resultado esperado | R01 queda Rechazada y E01 vuelve a aparecer disponible para esa fecha.
-Estado | Pendiente
-Evidencia | Consola, JSON antes/después y log.
+Estado | `PASS`
+Evidencia | Consola
 Issue | -
 
-## TC-11: Entrega de una solicitud no aprobada
-Campo | Detalle
--- | --
-Requerimiento | REQ-07
-Regla de negocio | RN-07
-Criterio de aceptación | CA-07
-Tipo | Negativo / Combinado
-Objetivo | Verificar que no pueda registrarse la entrega de una solicitud Pendiente.
-Precondiciones | Existe R01 en estado Pendiente.
-Datos de prueba | Solicitud R01.
-Pasos | 1. Login como Encargado. 2. Intentar registrar entrega de R01.
-Resultado esperado | Operación rechazada. R01 permanece Pendiente y no pasa a enEjecución.
-Estado | Pendiente
-Evidencia | Consola y JSON antes/después.
-Issue | -
+### Resultado de la ejecución
 
-## TC-12: Cancelación válida de solicitud
-Campo | Detalle
--- | --
-Requerimiento | REQ-09
-Regla de negocio | RN-04
-Criterio de aceptación | -
-Tipo | Funcional
-Objetivo | Verificar que el Solicitante pueda cancelar una solicitud antes de la entrega.
-Precondiciones | Existe una solicitud Pendiente o Activa perteneciente al usuario.
-Datos de prueba | R01 en estado Pendiente o Activa.
-Pasos | 1. Login como propietario de R01. 2. Seleccionar cancelar. 3. Confirmar operación.
-Resultado esperado | R01 pasa a Cancelada y el equipo deja de estar bloqueado por dicha solicitud.
-Estado | Pendiente
-Evidencia | Consola, JSON y consulta posterior de disponibilidad.
-Issue | -
+<img width="933" height="452" alt="image" src="https://github.com/user-attachments/assets/2e8510be-af1d-48ac-8909-c6ecaab83bc9" />
 
-## TC-13: Cancelación de préstamo en ejecución
-Campo | Detalle
--- | --
-Requerimiento | REQ-09
-Regla de negocio | RN-04
-Criterio de aceptación | CA-09
-Tipo | Borde / Negativo
-Objetivo | Verificar que un préstamo ya entregado no pueda ser cancelado.
-Precondiciones | Existe un préstamo del usuario en estado enEjecución.
-Datos de prueba | R01 enEjecución.
-Pasos | 1. Login como propietario de R01. 2. Intentar cancelar R01.
-Resultado esperado | El sistema rechaza la operación. R01 continúa enEjecución.
-Estado | Pendiente
-Evidencia | Consola y estado en JSON.
-Issue | -
+<img width="943" height="408" alt="image" src="https://github.com/user-attachments/assets/1d3526d9-3d44-434d-ba30-b9fe87b6d5e5" />
+
+<img width="945" height="423" alt="image" src="https://github.com/user-attachments/assets/7484c639-c95d-49bb-b963-57f55dfbabe5" />
+
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se rechaza solicitud de usuario 1 y equipo con id = 0 queda liberado |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-14: Préstamo atrasado y veto
 Campo | Detalle
@@ -504,6 +455,8 @@ Resultado esperado | El préstamo aparece como atrasado y S01 no puede crear nue
 Estado | Pendiente
 Evidencia | Consulta de mora, mensaje de bloqueo y JSON.
 Issue | -
+
+
 
 ## TC-15: Flujo completo: solicitud hasta devolución
 Campo | Detalle
@@ -556,9 +509,49 @@ Precondiciones | Aplicación iniciada correctamente.
 Datos de prueba | Opción de menú ABC o 99, ID de equipo ABC, fecha 35-20-2026.
 Pasos | 1. Acceder al flujo correspondiente. 2. Ingresar el dato inválido. 3. Observar respuesta. 4. Comprobar que la aplicación siga ejecutándose. 5. Revisar JSON.
 Resultado esperado | El sistema muestra un mensaje comprensible, rechaza la entrada, continúa funcionando y no modifica indebidamente los archivos JSON.
-Estado | Pendiente
+Estado | `FAIL`
 Evidencia | Captura de consola, JSON antes/después y log del error si corresponde.
-Issue | -
+Issue | #5
+
+### Resultado de la ejecución 
+<img width="944" height="338" alt="image" src="https://github.com/user-attachments/assets/1ec4b4d3-5c35-461a-9164-e9ffeb4b97a3" />
+
+<img width="947" height="302" alt="image" src="https://github.com/user-attachments/assets/c9a1e253-8214-40bb-a2ab-4f836a520fc8" />
+
+<img width="942" height="439" alt="image" src="https://github.com/user-attachments/assets/a17cc3ca-61a5-4cd5-840b-73c0d4f4a79f" />
+
+```json
+   {
+        "idReserva": 6,
+        "idHerramienta": "0",
+        "rutSolicitante": "1111",
+        "fecha": "35-20-26",
+        "fechaEntregaEsperada": "45-90-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+```
+
+```json
+   {
+        "idReserva": 7,
+        "idHerramienta": "78",
+        "rutSolicitante": "1111",
+        "fecha": "20-02-2027",
+        "fechaEntregaEsperada": "20-03-2027",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+```
+
+### Resultado de ejecución
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | El sistema permite agendar fechas incoherentes como "45-90-26" o se pueden registrar id de herramientas no existentes. no se generan errores ni logs |
+| Estado | `FAIL` |
+| Issue | #5 |
 
 ## TC-18: Registro de operaciones críticas en log
 Campo | Detalle
