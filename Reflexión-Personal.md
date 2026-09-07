@@ -26,12 +26,12 @@ Ya que principalmente me encargue del código los aportes de mi compañero nicol
     
 5. ¿Qué parte del sistema podría fallar todavía?
 
-Las principales fallas del sistema yo creo que serian de escalabilidad ya que es un sistema simulado, con una base de datos en json lo que podria generar problemas si se utiliza con varios usuarios, ademas de que se tomaron en consideración 
+Las principales fallas del sistema yo creo que serian de escalabilidad ya que es un sistema simulado, con una base de datos en json lo que podria generar problemas si se utiliza con varios usuarios, ademas de que se tomaron en consideración rut de tipo "maqueta" para la ejecución por lo que el sistema no está preparado para datos de usuarios "reales" pero si se podria modificar en tal caso que se necesitase
 
 
 6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
 
-Basicamente aprendimos que verificar comprueba si un programa cumple con sus especificaciones o reglas de diseño, mientras que validar confirma si realmente se satisfacen las necesidades reales del usuario.
+Basicamente aprendimos que verificar comprueba si un programa cumple con sus especificaciones o reglas de diseño, mientras que validar confirma si realmente se satisfacen las necesidades reales del usuario. Además de darnos cuenta de la importancia de estos dos conceptos a la hora de diseñar y tomar decisiones para crear un programa funcional sea cual sea su escala y su fin.
 
 
 ## Nicolas
