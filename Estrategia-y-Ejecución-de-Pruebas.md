@@ -81,6 +81,9 @@ Issue | -
 
 ### Resultado de ejecución
 <img width="951" height="413" alt="image" src="https://github.com/user-attachments/assets/743ab056-f25f-4a4a-ac39-f182fbd9554f" />
+```log
+2026-09-06 22:43:08,827 - [INFO] - Inicio de sesión exitoso
+```
 
 | Campo | Detalle |
 |---|---|
@@ -384,3 +387,21 @@ Resultado obtenido | Pendiente de ejecución.
 Estado | Pendiente
 Evidencia | Fragmento del archivo de log.
 Issue |  -
+
+## TC-19: Eliminación de usuario
+Campo | Detalle
+-- | --
+ID | TC-19
+Requerimiento | -
+Regla de negocio | RN-09
+Criterio de aceptación | -
+Tipo | Funcional
+Objetivo | Verificar que un usuario con rol Encargado pueda eliminar correctamente a un usuario registrado en el sistema.
+Precondiciones | Debe existir un usuario con rol Encargado autenticado. Debe existir un usuario Solicitante registrado que no posea préstamos ni solicitudes activas.
+Datos de prueba | Usuario Encargado A01 y usuario Solicitante S01 a eliminar.
+Pasos | 1. Iniciar sesión como Encargado. 2. Acceder a la opción de gestión de usuarios. 3. Seleccionar la opción para eliminar un usuario. 4. Ingresar o seleccionar el identificador de S01. 5. Confirmar la eliminación. 6. Consultar nuevamente el listado de usuarios. 7. Intentar iniciar sesión utilizando las credenciales de S01.
+Resultado esperado | El sistema elimina a S01 del registro de usuarios, informa que la operación fue realizada correctamente y el usuario deja de aparecer en el listado. Posteriormente, las credenciales de S01 no permiten iniciar sesión en la aplicación.
+Resultado obtenido | Pendiente de ejecución.
+Estado | PENDIENTE
+Evidencia | Captura de la eliminación, archivo JSON de usuarios antes/después e intento de inicio de sesión posterior con S01.
+Issue | -
