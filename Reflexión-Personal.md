@@ -1,6 +1,7 @@
 ## Hans
 
 1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
+
 La principal ambiguedad fue decicidir lo que no estaba del todo en los requerimientos entregados, ya que al no saber directamente lo que el interesado necesitaba y tener requerimientos mas generales fue dificil bajarlo a requerimientos funcionales y código. Esto se resolvio definiendo las reglas de negocio y supuestos necesarios a lo largo del desarrollo para poder terminar con un proyecto que cumplia con las necesidades.
 
 
@@ -9,6 +10,7 @@ La principal ambiguedad fue decicidir lo que no estaba del todo en los requerimi
 
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+
 El principal fallo, fue que no se habia incluido la función para que un mismo usuario solicitante pudiese eliminar una de sus propias reservas (basicamente el solicitante podia reservar pero no podia hacer nada más, hasta que un admin quisiera aprobar o rechazar su solicitud) por lo que gracias a las pruebas pude darme cuenta de este faltante pudiendolo agregar.
 
 
@@ -23,10 +25,12 @@ Ya que principalmente me encargue del código los aportes de mi compañero nicol
 
     
 5. ¿Qué parte del sistema podría fallar todavía?
+
 Las principales fallas del sistema yo creo que serian de escalabilidad ya que es un sistema simulado, con una base de datos en json lo que podria generar problemas si se utiliza con varios usuarios, ademas de que se tomaron en consideración 
 
 
 6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
+
 Basicamente aprendimos que verificar comprueba si un programa cumple con sus especificaciones o reglas de diseño, mientras que validar confirma si realmente se satisfacen las necesidades reales del usuario.
 
 
@@ -56,7 +60,7 @@ Basicamente aprendimos que verificar comprueba si un programa cumple con sus esp
 
 1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
     
-La principal ambigüedad estuvo al momento de definir lo que no estaba explicito en el enunciado, ósea, todo lo que faltaba en el requerimiento original, la resolución a esta ambigüedad vino de parte de los supuestos para lograr establecer unos límites claros para el desarrollo de la tarea
+La principal ambigüedad estuvo al momento de definir lo que no estaba explicito en el enunciado, ósea, todo lo que faltaba en el requerimiento original, la resolución a esta ambigüedad vino de parte de los supuestos para lograr establecer unos límites claros para el desarrollo de la tarea.
 
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
     
@@ -71,6 +75,8 @@ El aporte que mencionaré fue de parte de mi compañero Hans, que apegándose a 
 
     
 5. ¿Qué parte del sistema podría fallar todavía?
+
+Por mi parte considero que el sistema podría considerarse que falló si los requisitos llegan a modificarse, por ejemplo que la cantidad máxima de equipos aumentara a 3, ahí nuestro programa debería validarse de nuevo para que no exista ese fallo.
 
 6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
     
