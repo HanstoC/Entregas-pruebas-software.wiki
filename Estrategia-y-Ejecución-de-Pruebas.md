@@ -448,15 +448,81 @@ Regla de negocio | RN-03
 Criterio de aceptación | CA-10
 Tipo | Funcional / Combinado
 Objetivo | Verificar la identificación de mora y aplicación del veto.
-Precondiciones | Existe un préstamo enEjecución cuya fecha límite de devolución ya venció.
+Precondiciones | Existe un préstamo Aceptado cuya fecha límite de devolución ya venció.
 Datos de prueba | Usuario S01 con préstamo atrasado.
 Pasos | 1. Login como Encargado. 2. Consultar préstamos atrasados. 3. Comprobar presencia de S01. 4. Login como S01. 5. Intentar generar una nueva solicitud.
 Resultado esperado | El préstamo aparece como atrasado y S01 no puede crear nuevas solicitudes durante el período de veto establecido.
-Estado | Pendiente
+Estado| `FAIL`
 Evidencia | Consulta de mora, mensaje de bloqueo y JSON.
-Issue | -
+Issue | #6
 
+### Resultado de la ejecución
 
+```json
+[
+    {
+        "idReserva": 0,
+        "idHerramienta": 0,
+        "rutSolicitante": "678910",
+        "fecha": "01-09-2026",
+        "fechaEntregaEsperada": "05-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 1,
+        "idHerramienta": 1,
+        "rutSolicitante": "678910",
+        "fecha": "30-08-2026",
+        "fechaEntregaEsperada": "04-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Aprobado",
+        "penalizacion": 0
+    }
+]
+```
+
+```json
+[
+    {
+        "idReserva": 0,
+        "idHerramienta": 0,
+        "rutSolicitante": "678910",
+        "fecha": "01-09-2026",
+        "fechaEntregaEsperada": "05-09-2026",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 1,
+        "idHerramienta": 1,
+        "rutSolicitante": "678910",
+        "fecha": "30-08-2026",
+        "fechaEntregaEsperada": "04-09-2026",
+        "fechaDevolucionReal": "07-09-2026",
+        "estadoSolicitud": "Devuelto",
+        "penalizacion": 0
+    },
+    {
+        "idReserva": 2,
+        "idHerramienta": "1",
+        "rutSolicitante": "678910",
+        "fecha": "10-09-26",
+        "fechaEntregaEsperada": "20-09-26",
+        "fechaDevolucionReal": null,
+        "estadoSolicitud": "Solicitud Realizada",
+        "penalizacion": 0
+    }
+]
+```
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | El usuario puede solicitar pedidos nuevos aun cuando ha devuelto con retraso el pedido anterior |
+| Estado | `FAIL` |
+| Issue | #6 |
 
 ## TC-15: Flujo completo: solicitud hasta devolución
 Campo | Detalle
