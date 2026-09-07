@@ -1,7 +1,7 @@
 ## Hans
 
 1. ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
-
+La principal ambiguedad fue decicidir lo que no estaba del todo en los requerimientos entregados, ya que al no saber directamente lo que el interesado necesitaba y tener requerimientos mas generales fue dificil bajarlo a requerimientos funcionales y código. Esto se resolvio definiendo las reglas de negocio y supuestos necesarios a lo largo del desarrollo para poder terminar con un proyecto que cumplia con las necesidades.
 
 
 2. ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
@@ -9,6 +9,7 @@
 
     
 3. ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+El principal fallo, fue que no se habia incluido la función para que un mismo usuario solicitante pudiese eliminar una de sus propias reservas (basicamente el solicitante podia reservar pero no podia hacer nada más, hasta que un admin quisiera aprobar o rechazar su solicitud) por lo que gracias a las pruebas pude darme cuenta de este faltante pudiendolo agregar.
 
 
     
@@ -17,14 +18,16 @@
 <img width="259" height="151" alt="image" src="https://github.com/user-attachments/assets/d5e48fa4-11fe-4a02-ab15-83663f847849" />
 <img width="250" height="153" alt="image" src="https://github.com/user-attachments/assets/124c63b1-1297-4f2f-9f8f-188a27a7a5cd" />
 
+Ya que principalmente me encargue del código los aportes de mi compañero nicolas fueron de buena ayuda para darme cuenta de reglas de negocio que pase por alto o problemas que no vi al momento de programar.
+
 
     
 5. ¿Qué parte del sistema podría fallar todavía?
-
+Las principales fallas del sistema yo creo que serian de escalabilidad ya que es un sistema simulado, con una base de datos en json lo que podria generar problemas si se utiliza con varios usuarios, ademas de que se tomaron en consideración 
 
 
 6. ¿Qué aprendieron sobre la diferencia entre verificar y validar?
-    
+Basicamente aprendimos que verificar comprueba si un programa cumple con sus especificaciones o reglas de diseño, mientras que validar confirma si realmente se satisfacen las necesidades reales del usuario.
 
 
 ## Nicolas
