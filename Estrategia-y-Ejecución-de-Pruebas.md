@@ -62,7 +62,7 @@ Para cada caso de prueba se registra,
 
 # Casos de prueba
 
-## TC-01: Inicio de sesión exitososo
+## TC-01: Inicio de sesión exitoso
 Campo | Detalle
 -- | --
 Requerimiento | REQ-01
@@ -75,9 +75,18 @@ Datos de prueba | RUT válido y contraseña correcta del usuario de prueba.
 Pasos | 1. Ejecutar la aplicación. 2. Ingresar el RUT registrado. 3. Ingresar la contraseña correcta.
 Resultado esperado | El sistema autentica al usuario y muestra únicamente las opciones correspondientes al rol Solicitante.
 Resultado obtenido | Pendiente de ejecución.
-Estado | Pendiente
+Estado | `PASS`
 Evidencia | Captura de consola y log de autenticación.
 Issue | -
+
+### Resultado de ejecución
+<img width="951" height="413" alt="image" src="https://github.com/user-attachments/assets/743ab056-f25f-4a4a-ac39-f182fbd9554f" />
+
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | Se inicia sesión correctamente del usuario _Encargado_ con las credenciales del `README.md`. |
+| Estado | `PASS` |
+| Issue | - |
 
 ## TC-02: Inicio de sesión con credenciales incorrectas
 Campo | Detalle
@@ -331,9 +340,16 @@ Datos de prueba | Repositorio público del proyecto.
 Pasos | 1. Clonar repositorio. 2. No solicitar instrucciones adicionales al desarrollador. 3. Seguir exclusivamente el README. 4. Instalar dependencias. 5. Ejecutar aplicación.
 Resultado esperado | La aplicación inicia correctamente sin necesitar información no documentada.
 Resultado obtenido | Pendiente de ejecución.
-Estado | Pendiente
+Estado | `FAIL`
 Evidencia | Captura de comandos ejecutados y aplicación iniciada.
 Issue | -
+
+### Resultado de ejecución
+| Campo | Detalle |
+|---|---|
+| Resultado obtenido | No se pudo instalar la dependencia `sentry-sdk` siguiendo las instrucciones del `README.md`. |
+| Estado | `FAIL` |
+| Issue | #1 |
 
 ## TC-17: Manejo de entrada inválida
 Campo | Detalle
