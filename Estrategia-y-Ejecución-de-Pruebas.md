@@ -612,7 +612,6 @@ Issue | #5
     }
 ```
 
-### Resultado de ejecución
 | Campo | Detalle |
 |---|---|
 | Resultado obtenido | El sistema permite agendar fechas incoherentes como "45-90-26" o se pueden registrar id de herramientas no existentes. no se generan errores ni logs |
